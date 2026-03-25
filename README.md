@@ -80,3 +80,37 @@ exp2 = 42.0
 
 exp3 = False
 # Tipo de dato: bool
+
+
+
+
+# exp4
+# 5 + 1**2 + 5/2 % -2
+
+
+# 1**2 = 1
+# 5 / 2 = 2.5
+
+# 2.5 % -2 = -1.5
+
+# 5 + 1 = 6
+# 6 + (-1.5) = 4.5
+
+exp4 = 4.5
+# Tipo de dato: float
+
+
+
+
+# exp5
+# 3 - 2j + 5j
+
+# -2j + 5j = 3j
+# 3 + 3j
+
+exp5 = 3 + 3j
+# Tipo de dato: complex
+
+
+
+# FIN DEL SCRIPT 
