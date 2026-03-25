@@ -1,0 +1,124 @@
+#importamos la carpeta randon
+import random
+
+#definimos la funcion que realizara los tiros del usuario
+def tiros_usuario(nombre):
+    while True:
+        #Le dicimos al usuario que tire los dados para hacer un poco mas dinamico el programa
+        print("Es tu turno, ¿Quieres tirar los dados?")
+        print("Si/No")
+        tirar_usuario = input("Escribe tu opcion :").upper()
+        #si su respuesta es si se tiran los dados
+        if tirar_usuario == "SI":
+            print("Tirando dados")
+            #Primer numero aleatorio del usuario entre (1,6)
+            entero_u_1 = random.randint(1,6)
+            print(nombre, "tu primer numero es:", entero_u_1)
+            #Segundo numero aleatorio del usuario entre (1,6)
+            entero_u_2 = random.randint(1,6)
+            print(nombre, "tu segundo numero es:", entero_u_2)
+            #Calculamos el producto de sus nuneros
+            producto_usuario = entero_u_1 * entero_u_2
+            print("El producto de tus numeros es:", producto_usuario)
+            #Colocamos los resultados posibles y determinamos di gana o pierde
+            if producto_usuario % 2 == 0 and producto_usuario % 5 == 0:
+                resultado_1 = "perdiste"
+            elif producto_usuario % 2 == 0:
+                resultado_1 = "ganaste"
+            elif producto_usuario % 5 == 0:
+                resultado_1 = "ganaste"
+            else:
+                resultado_1 = "perdiste"
+            #Hacemos que la funcion regrese si a ganado o perdido
+            return resultado_1
+        #Si el usuario no quiere tirar los dados se termina el programa y te regresa al menu
+        elif tirar_usuario == "NO":
+            print("Gracias por jugar")
+            return None
+        #Si el ususario no elije una opcion valida te vuelve a preguntar
+        else:
+            print("Opcion invalida")
+
+#Ahora definimos la funcion que va a realizar los tiros del usuario
+def tiros_maquina(maquina):
+    #Primer numero aleatorio de la maquina entre (1,6)
+    entero_m_1 = random.randint(1,6)
+    print("El primer numero de", maquina, "es: ", entero_m_1,)
+    #Segundo numero aleatorio de la maquina entre (1,6)
+    entero_m_2 = random.randint(1,6)
+    print("El segundo numero de", maquina, "es: ", entero_m_2,)
+    #Calculamos el priducto de sus numeros
+    producto_maquina = entero_m_1 * entero_m_2
+    print("Producto de los numeros de la maquina: ",producto_maquina,)
+    #Colocamos los resultados posibles y determinamos si gana o pierde
+    if producto_maquina % 2 == 0 and producto_maquina % 5 == 0:
+        resultado_2 = "perdiste"
+    elif producto_maquina % 2 == 0:
+        resultado_2 = "ganaste"
+    elif producto_maquina % 5 == 0:
+        resultado_2 = "ganaste"
+    else:
+        resultado_2 = "perdiste"
+    #Hacemos que la funcion regrese si gana o pierde
+    return resultado_2
+
+#Definimos la funcion que realizara el desempate
+def desempate():
+    print("Desempate")
+    #Creamos un bucle por si llegan a empatar nuevamente
+    while True:
+        #Nos da el numero aleatorio para el desempate del usuario
+        desempate_usuario = random.randint(1,6)
+        print("Tu numero de desempate es:", desempate_usuario)
+        #Nos da el numero aleatorio para el desempate del usuario
+        desempate_maquina = random.randint(1,6)
+        print("El numero de desempate de tu rival es:", desempate_maquina)
+        #Determina el ganador del desempate
+        if desempate_usuario > desempate_maquina:
+            print("¡¡GANASTE!!")
+            break
+        elif desempate_maquina > desempate_usuario:
+            print("¡¡PERDISTE!!")
+            break
+        else:
+            print("Empate, se repite")
+
+#Definimos la funcion para calcular el ganador
+def determinar_ganador(tiros_usuario, tiros_maquina):
+    #Calculamos si gana el usuario, la maquina o quedan empate
+    if tiros_usuario == "ganaste" and tiros_maquina == "perdiste":
+        print("!!GANASTE!! El producto de tus números cumple la regla y el de tu oponente no")
+    elif tiros_usuario == "perdiste" and tiros_maquina == "ganaste":
+        print("¡¡PERDISTE!! :( El producto de tus números no cumple las reglas y el de tu oponente si")
+    else:
+        print("¡¡Empate!! Ambos productos de los participantes cumplieron las reglas")
+        desempate()
+
+def juego():
+    nombre = input("Ingrese su nombre: ")
+    print("Bienvenido a mi juego", nombre,)
+    print("REGLAS")
+    print("1. El usuario deberá lanzar un dado dos veces.")
+    print("2. Después la computadora lanzará un dado dos veces.")
+    print("3. Ganará el jugador cuyo producto de los lados lanzados sea múltiplo de 2 o 5, pero no de ambos a la vez.")
+    print("4. En caso de empate, cada participante deberá lanzar nuevamente el dado, y ganará el jugador que tenga el número mayor.")
+    while True:
+        print("MENU")
+        print("Jugar")
+        print("Salir")
+        opcion = input("Ingrese una opcion: ").upper()
+        if opcion == "JUGAR":
+            print("Iniciando juego")
+            maquina = input("Ingrese el nombre del contrincante: ")
+            tiros_usuari = tiros_usuario(nombre)
+            print("Turno de la máquina")
+            tiros_maquin = tiros_maquina(maquina)
+            determinar_ganador(tiros_usuari, tiros_maquin)
+        elif opcion == "SALIR":
+            print("Gracias por jugar")
+            break
+        else:
+            print("Opcion invalida")
+
+
+juego()
